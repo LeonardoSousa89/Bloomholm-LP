@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Bloomholm — Jardim Eterno</title>
+
+    <!-- 🔹 Google AdSense Global -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      :root {
+        --ui-bg: #f3f7ef;
+        --accent: #6aa84f;
+        --muted: #7b8a6f;
+        --panel: rgba(255, 255, 255, 0.85);
+        --ad-bg: linear-gradient(145deg, #ffffff 0%, #f0f5ed 100%);
+        --ad-border: #9fc48a;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--ui-bg);
+        color: #2b3a26;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+      }
+
+      /* HERO */
+      .hero {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=871")
+            center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 20px;
+        color: #fff;
+      }
+      .hero h1 {
+        font-size: 3em;
+        color: var(--accent);
+        text-shadow: 0 0 15px rgba(106, 168, 79, 0.6);
+      }
+      .hero p {
+        font-size: 1.3em;
+        max-width: 600px;
+        margin: 20px 0;
+      }
+      .hero .cta {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        padding: 14px 36px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 0 20px rgba(106, 168, 79, 0.5);
+      }
+      .hero .cta:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(106, 168, 79, 0.8);
+      }
+
+      /* 🔹 AD CONTAINER REIMAGINADO */
+      .ad-wrapper {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+      .ad-container {
+        position: relative;
+        background: var(--ad-bg);
+        border: 3px double var(--ad-border);
+        border-radius: 16px;
+        box-shadow: inset 0 0 15px rgba(106, 168, 79, 0.1),
+          0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 30px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+        max-width: 760px;
+        width: 90%;
+      }
+      .ad-container:hover {
+        transform: scale(1.01);
+        box-shadow: inset 0 0 20px rgba(106, 168, 79, 0.15),
+          0 0 30px rgba(106, 168, 79, 0.3);
+      }
+      .ad-container::before {
+        content: "Publicidade";
+        position: absolute;
+        top: -12px;
+        left: 16px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        box-shadow: 0 0 5px rgba(106, 168, 79, 0.4);
+      }
+      .ad-container ins {
+        display: block;
+        width: 100%;
+        min-height: 90px;
+      }
+
+      /* ABOUT */
+      .about {
+        background: var(--panel);
+        padding: 60px 20px;
+        text-align: center;
+        width: 100%;
+      }
+      .about h2 {
+        color: var(--accent);
+        font-size: 2em;
+        margin-bottom: 16px;
+      }
+      .about p {
+        color: var(--muted);
+        max-width: 700px;
+        margin: 0 auto 30px;
+        line-height: 1.7;
+      }
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+      .feature {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        width: 220px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+      }
+      .feature:hover {
+        transform: translateY(-5px);
+      }
+      .feature span {
+        font-size: 2em;
+        color: var(--accent);
+      }
+      .feature p {
+        margin-top: 8px;
+        font-weight: 500;
+      }
+
+      /* TRAILER */
+      .trailer {
+        width: 100%;
+        background: #eaf2e4;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .trailer h2 {
+        color: var(--accent);
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+      .trailer iframe {
+        border: none;
+        border-radius: 12px;
+        width: 80%;
+        max-width: 720px;
+        height: 405px;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* CTA FINAL */
+      .final-cta {
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+        padding: 60px 20px;
+        width: 100vw;
+      }
+      .final-cta h2 {
+        font-size: 2.4em;
+        margin-bottom: 16px;
+      }
+      .final-cta a {
+        background: #fff;
+        color: var(--accent);
+        padding: 14px 36px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .final-cta a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+      }
+
+      /* FOOTER */
+      footer {
+        background: #2b3a26;
+        color: #cfe3c6;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9em;
+        width: 100vw;
+      }
+     .copy :first-child {
+      margin-top: 15px;
+     }
+      /* FIXED CTA BUTTON */
+      .fixed-cta {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: radial-gradient(circle at 30% 30%, #7fd15a, #4c7a39);
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        padding: 14px 20px;
+        border-radius: 50px;
+        box-shadow: 0 0 25px rgba(106, 168, 79, 0.7),
+          inset 0 0 10px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .fixed-cta:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(140, 220, 100, 0.9);
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 2.2em;
+        }
+        .hero p {
+          font-size: 1em;
+        }
+        .fixed-cta {
+          right: 14px;
+          bottom: 14px;
+          font-size: 1em;
+          padding: 10px 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🏠 HERO -->
+    <section class="hero">
+      <h1>🌼 Bloomholm</h1>
+      <p>
+        Um lar acolhedor onde tudo floresce. Explore, colha e viva a
+        tranquilidade do Jardim Eterno.
+      </p>
+      <a href="http://localhost:3000" class="cta">🎮 Jogue Agora</a>
+    </section>
+
+    <!-- 🔹 AdSense - Após o Hero -->
+    <div class="ad-wrapper">
+      <div class="ad-container" data-slot="1111111111"></div>
+    </div>
+
+    <!-- 🌸 SOBRE -->
+    <section class="about">
+      <h2>Descubra Bloomholm</h2>
+      <p>
+        Um jogo casual e nostálgico, com atmosfera relaxante e visual
+        encantador. Explore o jardim, colha flores e crie sua história nesse
+        pequeno refúgio digital.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <span>🌸</span>
+          <p>Colha e negocie flores</p>
+        </div>
+        <div class="feature">
+          <span>🎩</span>
+          <p>Personalize seu personagem</p>
+        </div>
+        <div class="feature">
+          <span>🕹️</span>
+          <p>Participe de minijogos</p>
+        </div>
+        <div class="feature">
+          <span>💰</span>
+          <p>Ganhe moedas e conquistas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔹 AdSense - Meio da Página -->
+    <div class="ad-wrapper">
+      <div class="ad-container" data-slot="2222222222"></div>
+    </div>
+
+    <!-- 🎥 TRAILER -->
+    <section class="trailer">
+      <h2>Assista o trailer</h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/rmyPSLhsAbU?si=ZHR2nARcAJRQOZry" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <!-- 🔹 AdSense - Após Trailer -->
+    <div class="ad-wrapper">
+      <div class="ad-container" data-slot="3333333333"></div>
+    </div>
+
+    <!-- 🌿 CTA FINAL -->
+    <section class="final-cta">
+      <h2>🌿 Pronto para florescer?</h2>
+      <a href="http://localhost:3000">Explorar Bloomholm</a>
+    </section>
+
+    <!-- 🔹 FOOTER + AdSense -->
+    <footer>
+      <div class="ad-wrapper">
+        <div class="ad-container" data-slot="4444444444"></div>
+      </div>
+      <hr />
+      <div class="copy">
+        <p>© 2025 Bloomholm Possui Todos os Direitos Reservados.</p>
+      </div>
+    </footer>
+
+    <!-- 🎮 BOTÃO FIXO -->
+    <a href="http://localhost:3000" class="fixed-cta">🎮 Jogar Agora</a>
+
+    <script>
+      /* ==========================================================
+         🌿 Sistema de Lazy Load para Google AdSense
+         ========================================================== */
+      document.addEventListener("DOMContentLoaded", () => {
+        const adContainers = document.querySelectorAll(".ad-container");
+        const observer = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                if (!el.classList.contains("loaded")) {
+                  const slot = el.dataset.slot;
+                  el.innerHTML = `
+                    <ins class="adsbygoogle"
+                      style="display:block"
+                      data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
+                      data-ad-slot="${slot}"
+                      data-ad-format="auto"
+                      data-full-width-responsive="true"></ins>`;
+                  (adsbygoogle = window.adsbygoogle || []).push({});
+                  el.classList.add("loaded");
+                }
+                observer.unobserve(el);
+              }
+            });
+          },
+          { rootMargin: "150px" }
+        );
+
+        adContainers.forEach((container) => observer.observe(container));
+      });
+    </script>
+  </body>
+</html>
